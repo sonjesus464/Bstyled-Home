@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #D4AF37;
+  --color-gold-hover: #C5A059;
+  
+  --color-bg-main: var(--bg-main);
+  --color-bg-header: var(--bg-header);
+  --color-bg-card: var(--bg-card);
+  --color-bg-darker: var(--bg-darker);
+  
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  
+  --color-border-subtle: var(--border-subtle);
+}
+
+:root {
+  --bg-main: #f9f9f9;
+  --bg-header: #ffffff;
+  --bg-card: #ffffff;
+  --bg-darker: #f0f0f0;
+  
+  --text-main: #111111;
+  --text-muted: #555555;
+  --text-subtle: #888888;
+  
+  --border-subtle: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+  --bg-main: #0F0F0F;
+  --bg-header: #141414;
+  --bg-card: #1A1A1A;
+  --bg-darker: #2A2A2A;
+  
+  --text-main: #F5F5F5;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-subtle: rgba(255, 255, 255, 0.4);
+  
+  --border-subtle: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  @apply bg-bg-main text-text-main;
+}

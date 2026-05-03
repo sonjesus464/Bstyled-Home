@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Public profile details for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "property": {
+      "title": "Property Listing",
+      "description": "A house listed for rent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "priceUnit": { "type": "string", "enum": ["year", "month"] },
+        "location": { "type": "string" },
+        "propertyType": { "type": "string" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "amenities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ownerId": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "rented"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "price", "location", "ownerId", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "savedProperty": {
+      "title": "Saved Property",
+      "description": "A property saved/favorited by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "propertyId", "createdAt"]
+    },
+    "admin": {
+      "title": "Admin Configuration",
+      "description": "Marker document for admin users.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/userProfile" },
+      "description": "Public user profiles."
+    },
+    "properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/property" },
+      "description": "All property listings."
+    },
+    "savedProperties/{savedPropertyId}": {
+      "schema": { "$ref": "#/entities/savedProperty" },
+      "description": "User favorites mapping."
+    },
+    "admins/{adminId}": {
+      "schema": { "$ref": "#/entities/admin" },
+      "description": "List of administrators by UID."
+    }
+  }
+}
